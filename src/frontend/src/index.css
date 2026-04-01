@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Cyberpunk dark palette */
+    --background: 0 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.08 0.005 145;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.08 0.005 145;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.82 0.22 145;
+    --primary-foreground: 0 0 0;
+    --secondary: 0.12 0.01 200;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.12 0.005 145;
+    --muted-foreground: 0.5 0 0;
+    --accent: 0.78 0.18 195;
+    --accent-foreground: 0 0 0;
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.82 0.22 145 / 0.2;
+    --input: 0.15 0.005 145;
+    --ring: 0.82 0.22 145;
+    --chart-1: 0.82 0.22 145;
+    --chart-2: 0.78 0.18 195;
+    --chart-3: 0.65 0.2 280;
+    --chart-4: 0.75 0.19 55;
+    --chart-5: 0.6 0.22 15;
+    --sidebar: 0.06 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.82 0.22 145;
+    --sidebar-primary-foreground: 0 0 0;
+    --sidebar-accent: 0.12 0.01 200;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.82 0.22 145 / 0.2;
+    --sidebar-ring: 0.82 0.22 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "JetBrains Mono", monospace;
+    background-color: #000000;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .bg-void {
+    background-color: #000000;
+  }
+
+  .bg-panel {
+    background-color: #0a0f0a;
+  }
+
+  .text-neon {
+    color: oklch(0.82 0.22 145);
+  }
+
+  .text-cyan {
+    color: oklch(0.78 0.18 195);
+  }
+
+  .border-neon\/20 {
+    border-color: oklch(0.82 0.22 145 / 0.2);
+  }
+
+  .border-neon\/30 {
+    border-color: oklch(0.82 0.22 145 / 0.3);
+  }
+
+  .border-neon\/50 {
+    border-color: oklch(0.82 0.22 145 / 0.5);
+  }
+
+  .border-cyan\/40 {
+    border-color: oklch(0.78 0.18 195 / 0.4);
+  }
+
+  .bg-neon\/5 {
+    background-color: oklch(0.82 0.22 145 / 0.05);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px oklch(0.82 0.22 145 / 0.8), 0 0 40px
+      oklch(0.82 0.22 145 / 0.4), 0 0 80px oklch(0.82 0.22 145 / 0.2);
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.04) 2px,
+      oklch(0 0 0 / 0.04) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+/* Cyber card hover effect */
+.cyber-card {
+  background: #0a0f0a;
+  border: 1px solid oklch(0.82 0.22 145 / 0.15);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.cyber-card:hover {
+  border-color: oklch(0.82 0.22 145 / 0.6);
+  box-shadow: 0 0 20px oklch(0.82 0.22 145 / 0.15), 0 0 40px
+    oklch(0.82 0.22 145 / 0.08), inset 0 0 20px oklch(0.82 0.22 145 / 0.04);
+  transform: translateY(-2px);
+}
+
+/* Neon download button */
+.neon-btn {
+  background: oklch(0.82 0.22 145 / 0.1) !important;
+  color: oklch(0.82 0.22 145) !important;
+  border: 1px solid oklch(0.82 0.22 145 / 0.4) !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.neon-btn:hover {
+  background: oklch(0.82 0.22 145 / 0.2) !important;
+  box-shadow: 0 0 12px oklch(0.82 0.22 145 / 0.4), 0 0 24px
+    oklch(0.82 0.22 145 / 0.2) !important;
+}
